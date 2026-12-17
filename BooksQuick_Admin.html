@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BooksQuick (SSA) — Teacher Admin</title>
+        <link rel="icon" type="image/png" sizes="100x100" href="Warriors.jpg.png" />
+    <style>
+    :root {
+      /* Dark Crimson */
+      --crimson: #881337;
+      --crimson-dark: #4C0519;
+      --crimson-soft: #FFE4E6;
+      --light-crimson: #ffe2e4;
+
+      /* Greys */
+      --grey-light: #F3F4F6;
+      --grey-mid: #9CA3AF;
+      --grey-dark: #374151;
+      --border-grey: #D1D5DB;
+
+      /* Black & White */
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--grey-light);
+      color: var(--black);
+      line-height: 1.5;
+    }
+
+    /* --- WARRIORS HELMET LOGO EMBLEM --- */
+    .warriors-logo-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--light-crimson);
+      border: 2px solid var(--crimson-soft);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(10, 10, 10, 0.25);
+      flex-shrink: 0;
+    }
+
+    .warriors-logo-frame.lock-emblem {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 14px;
+    }
+
+    .warriors-logo-frame.header-emblem {
+      width: 100px;
+      height: 100px;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .warriors-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* --- REDESIGNED SPLIT LOCK SCREEN (NO PRINT CONTROLS) --- */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(136, 19, 55, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(10, 10, 10, 0.12), transparent 45%),
+        var(--grey-light);
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-grey);
+      box-shadow: 0 20px 45px rgba(10, 10, 10, 0.12);
+    }
+
+    .lock-brand-side {
+      background: linear-gradient(155deg, var(--crimson-dark) 0%, var(--crimson) 58%, var(--black) 100%);
+      color: var(--white);
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lock-chip {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid var(--white);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lock-brand-side h1 {
+      margin: 8px 0 10px;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    .lock-brand-side h1 span {
+      color: var(--crimson-soft);
+    }
+
+    .lock-brand-side p {
+      margin: 0;
+      color: var(--grey-light);
+      font-size: 0.94rem;
+    }
+
+    .lock-highlights {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.85rem;
+      color: var(--crimson-soft);
+    }
+
+    .lock-form-side {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .lock-form-side h2 {
+      margin: 0 0 6px;
+      color: var(--black);
+      font-size: 1.35rem;
+    }
+
+    .lock-form-side .lock-sub {
+      margin: 0 0 18px;
+      color: var(--grey-dark);
+      font-size: 0.9rem;
+    }
+
+    .lock-form-side label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--crimson-dark);
+    }
+
+    .lock-form-side input[type="text"] {
+      margin-bottom: 12px;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+    }
+
+    .lock-form-side input[type="password"] {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      padding: 11px 14px;
+    }
+
+    .auto-lock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: var(--grey-light);
+      border: 1.5px solid var(--border-grey);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--crimson-dark);
+    }
+
+    .switch-toggle {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--grey-mid);
+      transition: 0.2s ease;
+      border-radius: 999px;
+    }
+
+    .switch-slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--white);
+      transition: 0.2s ease;
+      border-radius: 50%;
+    }
+
+    .switch-toggle input:checked + .switch-slider {
+      background-color: var(--crimson);
+    }
+
+    .switch-toggle input:checked + .switch-slider::before {
+      transform: translateX(22px);
+    }
+
+    @media (max-width: 700px) {
+      .lock-card {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+      }
+
+      .lock-brand-side {
+        padding: 24px;
+      }
+
+      .lock-form-side {
+        padding: 26px 24px;
+      }
+    }
+
+    /* Strictly hidden while locked */
+    .locked-out {
+      display: none !important;
+    }
+
+    header {
+      background: linear-gradient(155deg, var(--crimson-dark) 0%, var(--crimson) 58%, var(--black) 100%);
+      color: var(--white);
+      padding: 24px 20px;
+      border-bottom: 4px solid var(--black);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.85rem;
+    }
+
+    .brand h1 span {
+      color: var(--crimson-soft);
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--grey-light);
+      font-size: 0.95rem;
+    }
+
+    .active-admin-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 228, 230, 0.16);
+      border: 1px solid var(--crimson-soft);
+      color: var(--crimson-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(10, 10, 10, 0.28);
+      border: 1px solid var(--white);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .stat-pill strong {
+      color: var(--white);
+      font-size: 1.05rem;
+    }
+
+    .top-actions {
+      max-width: 1160px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .admin-page-tabs {
+      max-width: 1160px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-page-btn {
+      border: 2px solid var(--crimson);
+      background: var(--white);
+      color: var(--crimson-dark);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .admin-page-btn:hover {
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+    }
+
+    .admin-page-btn.active {
+      background: var(--crimson);
+      color: var(--white);
+      box-shadow: 0 3px 0 var(--black);
+    }
+
+    .admin-subpage {
+      display: none;
+    }
+
+    .admin-subpage.active {
+      display: block;
+    }
+
+    .nav-link {
+      display: inline-block;
+      background: var(--crimson);
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      border-bottom: 3px solid var(--black);
+    }
+
+    .nav-link:hover {
+      background: var(--crimson-dark);
+    }
+
+    .nav-link.secondary {
+      background: var(--grey-light);
+      color: var(--black);
+      border: 1.5px solid var(--border-grey);
+      border-bottom-width: 1.5px;
+    }
+
+    .nav-link.secondary:hover {
+      background: var(--border-grey);
+    }
+
+    .btn-gold {
+      background: var(--grey-light);
+      color: var(--black);
+      border: 1.5px solid var(--border-grey);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      background: var(--grey-dark);
+      border-color: var(--grey-dark);
+      color: var(--white);
+    }
+
+    .btn-edit {
+      background: var(--grey-light);
+      color: var(--black);
+      border: 1.5px solid var(--border-grey);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-edit:hover {
+      background: var(--grey-dark);
+      border-color: var(--grey-dark);
+      color: var(--white);
+    }
+
+    .btn-print {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background: var(--crimson-dark);
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 18px auto 48px;
+      padding: 0 20px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 2px solid var(--border-grey);
+      border-top: 4px solid var(--crimson);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(10, 10, 10, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-grey);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      color: var(--crimson-dark);
+      font-size: 1.3rem;
+    }
+
+    .panel-header p {
+      margin: 4px 0 0;
+      color: var(--grey-dark);
+      font-size: 0.92rem;
+    }
+
+    .panel-header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Accommodates Book Title, Author, Series, Genre, Custom Series, Copies, and Submit */
+    .add-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1.25fr 1fr 1fr 1.05fr 0.65fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .csv-import-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-grey);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .student-add-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr 1fr 1.2fr 0.95fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .override-pin-box {
+      background: var(--grey-light);
+      border: 1.5px solid var(--border-grey);
+      border-left: 5px solid var(--crimson);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .override-pin-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1120px) {
+      .add-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 1060px) {
+      .student-add-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 940px) {
+      .add-grid,
+      .student-add-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: var(--crimson-dark);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-grey);
+      border-radius: 8px;
+      background: var(--grey-light);
+      color: var(--black);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--crimson);
+      background: var(--white);
+    }
+
+    .inline-edit-input {
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      min-width: 115px;
+    }
+
+    .pin-input-inline {
+      width: 96px;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      text-align: center;
+      letter-spacing: 0.12em;
+    }
+
+    .status-select-inline {
+      min-width: 126px;
+      padding: 6px 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .action-cell-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-remove {
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+      border: 1.5px solid var(--crimson);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      background: var(--crimson);
+      color: var(--white);
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: var(--grey-light);
+      color: var(--black);
+      border: 1px solid var(--grey-mid);
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+      border: 1px solid var(--crimson);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-row.two-col {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    @media (max-width: 760px) {
+      .filter-row,
+      .filter-row.two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-grey);
+    }
+
+    th {
+      background: var(--crimson-dark);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--grey-light);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-available {
+      background: var(--grey-light);
+      color: var(--black);
+      border: 1px solid var(--border-grey);
+    }
+
+    .badge-out {
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .student-viewer-box {
+      background: var(--grey-light);
+      border: 1.5px solid var(--border-grey);
+      border-left: 5px solid var(--crimson);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .student-viewer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .student-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .student-mini-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-grey);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .student-mini-card h4 {
+      margin: 0 0 6px;
+      color: var(--crimson-dark);
+    }
+
+    .clean-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    /* --- HANDOUT PIN CARDS --- */
+    .pin-handout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .pin-handout-card {
+      background: var(--grey-light);
+      border: 1.5px dashed var(--crimson);
+      border-top: 4px solid var(--black);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pin-card-school {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--crimson-dark);
+    }
+
+    .pin-card-student {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--black);
+      margin: 2px 0;
+    }
+
+    .pin-card-class {
+      font-size: 0.82rem;
+      color: var(--grey-dark);
+    }
+
+    .pin-card-number-box {
+      margin-top: 4px;
+      padding: 8px 10px;
+      background: var(--white);
+      border: 1.5px solid var(--border-grey);
+      border-radius: 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pin-card-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+    }
+
+    .pin-card-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--crimson-dark);
+    }
+
+    .pin-card-hint {
+      font-size: 0.75rem;
+      color: var(--grey-dark);
+    }
+
+    @media print {
+      body.is-locked > *:not(#lockScreen),
+      .lock-screen,
+      .top-actions,
+      .admin-page-tabs,
+      .no-print {
+        display: none !important;
+      }
+
+      .admin-subpage:not(.active) {
+        display: none !important;
+      }
+
+      body.printing-pin-cards header,
+      body.printing-pin-cards #printableStudentCatalog,
+      body.printing-pin-cards #studentsPage > section:last-child {
+        display: none !important;
+      }
+
+      body.printing-pin-cards main {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      body.printing-pin-cards #printablePinCards {
+        border: none;
+        box-shadow: none;
+        padding: 8px;
+        margin: 0;
+      }
+
+      body.printing-pin-cards .pin-handout-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      body {
+        background: var(--white);
+      }
+
+      header {
+        background: var(--crimson-dark) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .panel {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="is-locked">
+  <!-- LOCK SCREEN (NO PRINT BUTTON, NO ADMIN CONTROLS) -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-brand-side">
+        <div>
+          <span class="lock-chip">SS Academy Console</span>
+          <div style="margin-top: 14px;">
+            <div class="warriors-logo-frame lock-emblem">
+              <img
+                src="Gemini_Generated_Image_5usqzt5usqzt5usq.jpeg"
+                alt="SSA Warriors Spartan Helmet"
+                class="warriors-logo-img"
+                onerror="this.closest('.warriors-logo-frame').style.display='none';"
+              />
+            </div>
+          </div>
+          <h1>Books<span>Quick</span> Warriors Admin</h1>
+          <p>Manage books, student rosters and PINs, or BookLog history.</p>
+        </div>
+        <div class="lock-highlights">
+          SS Academy Data &bull; Configurable Auto-Lock &bull; Individual Admin Accounts
+        </div>
+      </div>
+
+      <div class="lock-form-side">
+        <h2>SS Academy Teacher Sign-In</h2>
+        <p class="lock-sub">Enter your admin username or full name and password to unlock.</p>
+        <form id="loginForm">
+          <label for="usernameInput">Username or Name</label>
+          <input
+            type="text"
+            id="usernameInput"
+            placeholder="Enter Your Username"
+            autocomplete="username"
+            required
+          />
+
+          <label for="passcodeInput">Password</label>
+          <input
+            type="password"
+            id="passcodeInput"
+            placeholder="••••••••••••"
+            autocomplete="current-password"
+            required
+          />
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Unlock SteppenStone Admin Page</button>
+        </form>
+        <div class="auto-lock-row">
+          <span>Auto-Lock on Tab Switch: <strong id="lockScreenAutoLockLabel">ON</strong></span>
+          <label class="switch-toggle" aria-label="Toggle Auto-Lock">
+            <input type="checkbox" class="auto-lock-toggle" checked />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div id="lockError" class="status-banner"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="admin-only locked-out">
+    <div class="header-inner">
+      <div class="header-meta-row">
+        <div class="brand-lockup">
+          <div class="warriors-logo-frame header-emblem">
+            <img
+              src="Gemini_Generated_Image_5usqzt5usqzt5usq.jpeg"
+              alt="SSA Warriors Spartan Helmet"
+              class="warriors-logo-img"
+              onerror="this.closest('.warriors-logo-frame').style.display='none';"
+            />
+          </div>
+          <div class="brand">
+            <h1>Books<span>Quick</span> Warriors (SSA) — Teacher Admin</h1>
+            <p>Separate pages for Books, Students &amp; PINs, and BookLog history</p>
+            <div id="activeAdminBadge" class="active-admin-badge">Signed in: —</div>
+          </div>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-pill">Books: <strong id="adminTotalBooks">0</strong></div>
+          <div class="stat-pill">Students in Catalog: <strong id="adminTotalStudents">0</strong></div>
+          <div class="stat-pill">Log Entries: <strong id="adminTotalLogs">0</strong></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="top-actions admin-only locked-out">
+    <div class="nav-group">
+      <a class="nav-link" href="BooksQuick_IR_Admin.html">Indians Admin</a>
+      <a class="nav-link secondary" href="BooksQuick student page.html">Warriors Student Portal</a>
+      <a class="nav-link secondary admin-gated-link" href="ReaderCatalog.html">Warriors Reader Catalog</a>
+    </div>
+    <div class="nav-group">
+      <div class="auto-lock-row" style="margin-top: 0; padding: 6px 12px;">
+        <span>Auto-Lock: <strong id="adminAutoLockLabel">ON</strong></span>
+        <label class="switch-toggle" aria-label="Toggle Auto-Lock">
+          <input type="checkbox" class="auto-lock-toggle" checked />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <button class="btn-gold" id="exportCsvBtn" type="button">Export CSV</button>
+      <button class="btn-print" id="printCatalogBtn" type="button">Print Catalog</button>
+      <button class="btn-gold" id="updateDefaultCatalogBtn" type="button">Update Default Catalog</button>
+      <button class="btn-gold" id="restoreDefaultBooksBtn" type="button">Restore Default Books</button>
+      <button class="btn-remove" id="lockAdminBtn" type="button">Lock Page</button>
+    </div>
+  </div>
+
+  <nav class="admin-page-tabs admin-only locked-out" aria-label="Admin Sections">
+    <button type="button" class="admin-page-btn active" data-admin-page="booksPage">Manage &amp; Remove Books</button>
+    <button type="button" class="admin-page-btn" data-admin-page="studentsPage">Manage Students</button>
+    <button type="button" class="admin-page-btn" data-admin-page="booklogPage">BookLog</button>
+  </nav>
+
+  <main class="admin-only locked-out">
+    <!-- PAGE 1: MANAGE & REMOVE BOOKS -->
+    <div id="booksPage" class="admin-subpage active">
+      <section class="panel no-print">
+        <div class="panel-header">
+          <div>
+            <h2>Add a New Book (SS Academy Warriors)</h2>
+            <p>Categorize books with Series and Genre, and set Copies to 1 or more. Duplicate titles automatically get copy numbers.</p>
+          </div>
+        </div>
+
+        <form id="addBookForm" class="add-grid">
+          <div>
+            <label for="newBookTitle">Book Title</label>
+            <input type="text" id="newBookTitle" placeholder="e.g., Hatchet" required />
+          </div>
+
+          <div>
+            <label for="newBookAuthor">Author's Name</label>
+            <input type="text" id="newBookAuthor" placeholder="e.g., Gary Paulsen" required />
+          </div>
+
+          <div>
+            <label for="newBookSeriesSelect">Series / Category</label>
+            <select id="newBookSeriesSelect"></select>
+          </div>
+
+          <div>
+            <label for="newBookGenre">Genre</label>
+            <input
+              type="text"
+              id="newBookGenre"
+              list="bookGenreOptions"
+              placeholder="e.g., Adventure"
+            />
+            <datalist id="bookGenreOptions">
+              <option value="Fiction"></option>
+              <option value="Non-Fiction"></option>
+              <option value="Fantasy"></option>
+              <option value="Science Fiction"></option>
+              <option value="Mystery"></option>
+              <option value="Adventure"></option>
+              <option value="Biography"></option>
+              <option value="Historical Fiction"></option>
+              <option value="Graphic Novel"></option>
+              <option value="Poetry"></option>
+              <option value="Reference"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label for="newBookCustomSeries">Or Custom Series Name</label>
+            <input type="text" id="newBookCustomSeries" placeholder="Optional new series" />
+          </div>
+
+          <div>
+            <label for="newBookCopies">Copies</label>
+            <input type="number" id="newBookCopies" min="1" max="50" value="1" required />
+          </div>
+
+          <div>
+            <button type="submit" class="btn-primary">+ Add Book(s)</button>
+          </div>
+        </form>
+
+        <div class="csv-import-bar">
+          <input type="file" id="importBooksCsvInput" accept=".csv,text/csv" style="display: none;" />
+          <button type="button" class="btn-gold" id="importBooksCsvBtn">Import Books from CSV</button>
+          <button type="button" class="btn-gold" id="downloadBookTemplateBtn">Download CSV Template</button>
+          <span style="font-size: 0.85rem; color: var(--grey-dark);">
+            Columns: <strong>Book Title</strong> (or <strong>Title</strong>), <strong>Author</strong>, <strong>Series</strong> (optional), <strong>Genre</strong> (optional), <strong>Copies</strong> (optional).
+          </span>
+        </div>
+
+        <div id="adminBanner" class="status-banner"></div>
+      </section>
+
+      <section class="panel no-print">
+        <div class="panel-header">
+          <div>
+            <h2>Manage &amp; Remove Books (SS Academy Warriors)</h2>
+            <p>Search or filter books by series and genre, edit details, or remove any book from the catalog.</p>
+          </div>
+          <div class="panel-header-actions">
+            <button type="button" class="btn-remove" id="eraseAllBooksBtn">Erase All Books</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <input type="search" id="adminSearch" placeholder="Search book title, author, series, or genre..." />
+          <select id="adminSeriesFilter">
+            <option value="ALL">All Series</option>
+          </select>
+          <select id="adminGenreFilter">
+            <option value="ALL">All Genres</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Series</th>
+                <th>Genre</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: STUDENT LIST & ADD -->
+    <div id="studentsPage" class="admin-subpage">
+      <section class="panel" id="printableStudentCatalog">
+        <div class="panel-header">
+          <div>
+            <h2>SS Academy Warriors Student List, Add &amp; PIN Numbers</h2>
+            <p>Add students, mark accounts Available or Restricted for book check-outs, and assign unique PINs.</p>
+          </div>
+          <div class="panel-header-actions">
+            <button class="btn-print no-print section-print-btn" type="button">Print Catalog</button>
+          </div>
+        </div>
+
+        <div class="override-pin-box no-print">
+          <div>
+            <strong style="color: var(--crimson-dark); font-size: 0.98rem;">Teacher Override PIN (All Students)</strong>
+            <div style="font-size: 0.85rem; color: var(--grey-dark);">
+              Works with any student on the Student Portal to allow check-out even when an account is restricted.
+            </div>
+          </div>
+          <div class="override-pin-controls">
+            <input
+              type="text"
+              id="teacherOverridePinInput"
+              class="pin-input-inline"
+              style="width: 115px;"
+              inputmode="text"
+              pattern="[A-Za-z0-9]{4,10}"
+              maxlength="10"
+              placeholder="TO-PIN"
+              aria-label="TeacherOverride-PIN"
+            />
+            <button type="button" class="btn-primary" id="saveOverridePinBtn">Save Override PIN</button>
+          </div>
+        </div>
+
+        <form id="addStudentForm" class="student-add-grid no-print">
+          <div>
+            <label for="newStudentName">Add Student Name</label>
+            <input type="text" id="newStudentName" placeholder="e.g., Jordan Taylor" required />
+          </div>
+
+          <div>
+            <label for="newStudentPin">PIN Number</label>
+            <input
+              type="text"
+              id="newStudentPin"
+              placeholder="e.g., A4B9"
+              inputmode="text"
+              pattern="[A-Za-z0-9]{4,10}"
+              maxlength="10"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="newStudentRestriction">Book Restriction</label>
+            <select id="newStudentRestriction" required>
+              <option value="Available">Available</option>
+              <option value="Restricted">Restricted</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="newStudentNote">Class</label>
+            <select id="newStudentNote" required>
+              <option value="Front Classroom">Front Classroom</option>
+              <option value="Back Classroom">Back Classroom</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="newStudentDate">Date Added</label>
+            <input type="date" id="newStudentDate" required />
+          </div>
+
+          <div>
+            <button type="submit" class="btn-primary">+ Add Student</button>
+          </div>
+        </form>
+
+        <div id="studentBanner" class="status-banner no-print"></div>
+
+        <div class="filter-row two-col no-print" style="margin-top: 14px;">
+          <input type="search" id="studentCatalogSearch" placeholder="Search student name, PIN, status, or class..." />
+          <select id="studentRestrictionFilter">
+            <option value="ALL">All Account Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Restricted">Restricted</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>PIN Number</th>
+                <th>Account Status</th>
+                <th>First Added</th>
+                <th>Currently Holding</th>
+                <th>Teacher Note / Group</th>
+                <th class="no-print">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentCatalogTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HANDOUT PIN CARDS FOR STUDENTS -->
+      <section class="panel" id="printablePinCards">
+        <div class="panel-header">
+          <div>
+            <h2>SS Academy Warriors Student PIN Handout Cards</h2>
+            <p>Cut-out PIN cards for students to keep with their books or folder when using BookSign.</p>
+          </div>
+          <div class="panel-header-actions no-print">
+            <button class="btn-print" id="printPinCardsBtn" type="button">Print PIN Cards</button>
+          </div>
+        </div>
+
+        <div id="pinCardsGrid" class="pin-handout-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Individual Student Viewer (SS Academy Warriors)</h2>
+            <p>Select one student to view their PIN, account status, current books, check-in/out history, and timestamps independently.</p>
+          </div>
+          <div class="no-print" style="min-width: 240px;">
+            <label for="studentViewerSelect" style="margin-bottom: 3px;">Choose Student</label>
+            <select id="studentViewerSelect">
+              <option value="">-- Select a student --</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="studentViewerContent" class="student-viewer-box">
+          <p style="margin: 0; color: var(--grey-dark);">Select a student from the dropdown to inspect their books and log history independently.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 3: BOOKLOG -->
+    <div id="booklogPage" class="admin-subpage">
+      <section class="panel" id="printableBookLog">
+        <div class="panel-header">
+          <div>
+            <h2>SS Academy Warriors BookLog — Check In &amp; Check Out Log</h2>
+            <p>Shows every book checked out or in, the date and time, and who did it. Delete individual entries or clear log history.</p>
+          </div>
+          <div class="panel-header-actions no-print">
+            <button class="btn-remove" id="clearFilteredLogsBtn" type="button">Delete Shown Logs</button>
+            <button class="btn-remove" id="clearAllLogsBtn" type="button">Delete All Logs</button>
+            <button class="btn-print section-print-btn" type="button">Print Catalog</button>
+          </div>
+        </div>
+
+        <div id="logBanner" class="status-banner no-print"></div>
+
+        <div class="filter-row two-col no-print">
+          <input type="search" id="adminLogSearch" placeholder="Search log by book, student name, date, or time..." />
+          <select id="adminLogActionFilter">
+            <option value="ALL">All Actions (In &amp; Out)</option>
+            <option value="Checked Out">Checked Out</option>
+            <option value="Returned">Returned (Checked In)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Action</th>
+                <th>Book Title</th>
+                <th>By Who</th>
+                <th>Note</th>
+                <th class="no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminLogTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const ADMIN_ACCOUNTS = [
+      { name: "Sherry Blackburn", username: "SBlackburn", password: "Admin" },
+      { name: "Hannah Holder", username: "HHolder", password: "Admin" },
+      { name: "Andrea Ramsy", username: "ARamsy", password: "Admin" },
+      { name: "Abbi Pierce", username: "APierce", password: "Admin" },
+      { name: "Chanceton Morales", username: "CMorales", password: "2009" }
+    ];
+
+    const DEFAULT_GENRES = [
+      "Fiction",
+      "Non-Fiction",
+      "Fantasy",
+      "Science Fiction",
+      "Mystery",
+      "Adventure",
+      "Biography",
+      "Historical Fiction",
+      "Graphic Novel",
+      "Poetry",
+      "Reference"
+    ];
+
+    const STORAGE_AUTO_LOCK_KEY = "booksquick_auto_lock_v2";
+    const STORAGE_TEACHER_OVERRIDE_PIN_KEY = "booksquick_teacher_override_pin_v1";
+    const DEFAULT_TEACHER_OVERRIDE_PIN = "9999";
+    const ALPHANUMERIC_PIN_REGEX = /^[A-Za-z0-9]{4,8}$/;
+
+    const nativePrint = window.print.bind(window);
+    let currentAdminUser = null;
+    let editingBookId = null;
+
+    function createUniqueId(prefix = "id") {
+      if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+        return `${prefix}_${crypto.randomUUID()}`;
+      }
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    }
+
+    function findMatchingAdmin(identifier, password) {
+      const cleanId = String(identifier || "").trim().toLowerCase();
+      const rawPass = String(password || "");
+      if (!cleanId || !rawPass) return null;
+
+      return (
+        ADMIN_ACCOUNTS.find(
+          (acct) =>
+            (acct.username.toLowerCase() === cleanId || acct.name.toLowerCase() === cleanId) &&
+            acct.password === rawPass
+        ) || null
+      );
+    }
+
+    function loadAutoLockEnabled() {
+      const saved = localStorage.getItem(STORAGE_AUTO_LOCK_KEY);
+      if (saved === null) return true;
+      return saved === "true";
+    }
+
+    let autoLockEnabled = loadAutoLockEnabled();
+
+    function syncAutoLockUI() {
+      const labelText = autoLockEnabled ? "ON" : "OFF";
+      document.getElementById("lockScreenAutoLockLabel").textContent = labelText;
+      document.getElementById("adminAutoLockLabel").textContent = labelText;
+      document.querySelectorAll(".auto-lock-toggle").forEach((toggle) => {
+        toggle.checked = autoLockEnabled;
+      });
+    }
+
+    function setAutoLockEnabled(enabled) {
+      autoLockEnabled = Boolean(enabled);
+      localStorage.setItem(STORAGE_AUTO_LOCK_KEY, String(autoLockEnabled));
+      syncAutoLockUI();
+    }
+
+    function loadTeacherOverridePin() {
+      const saved = localStorage.getItem(STORAGE_TEACHER_OVERRIDE_PIN_KEY);
+      if (saved && ALPHANUMERIC_PIN_REGEX.test(saved.trim())) {
+        return saved.trim();
+      }
+      return DEFAULT_TEACHER_OVERRIDE_PIN;
+    }
+
+    function syncTeacherOverridePinInput() {
+      const input = document.getElementById("teacherOverridePinInput");
+      if (input) {
+        input.value = loadTeacherOverridePin();
+      }
+    }
+
+    function normalizeAccountStatus(status) {
+      return String(status || "").trim().toLowerCase() === "restricted" ? "Restricted" : "Available";
+    }
+
+    function isAdminUnlocked() {
+      return currentAdminUser !== null;
+    }
+
+    function applyLockState() {
+      const unlocked = isAdminUnlocked();
+      const lockScreen = document.getElementById("lockScreen");
+      const adminEls = document.querySelectorAll(".admin-only");
+      const badgeEl = document.getElementById("activeAdminBadge");
+
+      document.body.classList.toggle("is-locked", !unlocked);
+
+      if (unlocked) {
+        badgeEl.textContent = `Signed in as: ${currentAdminUser.name} (${currentAdminUser.username})`;
+        lockScreen.classList.add("locked-out");
+        adminEls.forEach((el) => el.classList.remove("locked-out"));
+      } else {
+        badgeEl.textContent = "Signed in: —";
+        lockScreen.classList.remove("locked-out");
+        adminEls.forEach((el) => el.classList.add("locked-out"));
+      }
+    }
+
+    function switchAdminPage(pageId) {
+      if (!isAdminUnlocked()) return;
+      document.querySelectorAll(".admin-page-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.adminPage === pageId);
+      });
+      document.querySelectorAll(".admin-subpage").forEach((page) => {
+        page.classList.toggle("active", page.id === pageId);
+      });
+    }
+
+    function lockAdminPage() {
+      currentAdminUser = null;
+      editingBookId = null;
+      document.body.classList.remove("printing-pin-cards");
+      document.getElementById("usernameInput").value = "";
+      document.getElementById("passcodeInput").value = "";
+      switchAdminPage("booksPage");
+      applyLockState();
+    }
+
+    function triggerPrint(pinCardsOnly = false) {
+      if (!isAdminUnlocked()) return;
+      document.body.classList.toggle("printing-pin-cards", pinCardsOnly);
+      nativePrint();
+      setTimeout(() => {
+        document.body.classList.remove("printing-pin-cards");
+      }, 250);
+    }
+
+    function toCsvCell(value) {
+      const str = String(value ?? "");
+      const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+      return `"${safe.replace(/"/g, '""')}"`;
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const lines = [
+        headers.map(toCsvCell).join(","),
+        ...rows.map((row) => row.map(toCsvCell).join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {
+        type: "text/csv;charset=utf-8;"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function parseCsvRows(text) {
+      const cleanText = String(text || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(cell);
+          cell = "";
+        } else if (ch === "\r" && next === "\n") {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = "";
+          i++;
+        } else if (ch === "\n" || ch === "\r") {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+
+      return rows.filter((r) => r.some((c) => String(c).trim() !== ""));
+    }
+
+    function normalizeHeaderName(header) {
+      return String(header || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function findColumnIndex(headers, aliases) {
+      for (const alias of aliases) {
+        const idx = headers.indexOf(alias);
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function getFilteredBooksForExport() {
+      const search = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
+      const seriesFilter = document.getElementById("adminSeriesFilter").value;
+      const genreFilter = document.getElementById("adminGenreFilter").value;
+      return data.books.filter((book) => {
+        const matchesSeries = seriesFilter === "ALL" || book.series === seriesFilter;
+        const matchesGenre = genreFilter === "ALL" || (book.genre || "General") === genreFilter;
+        const matchesSearch =
+          !search ||
+          (book.title || "").toLowerCase().includes(search) ||
+          (book.author || "").toLowerCase().includes(search) ||
+          (book.series || "").toLowerCase().includes(search) ||
+          (book.genre || "").toLowerCase().includes(search) ||
+          (book.currentHolder || "").toLowerCase().includes(search);
+        return matchesSeries && matchesGenre && matchesSearch;
+      });
+    }
+
+    function getFilteredStudentsForExport() {
+      const search = (document.getElementById("studentCatalogSearch").value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("studentRestrictionFilter").value;
+      return data.catalog
+        .filter((student) => {
+          const accStatus = normalizeAccountStatus(student.accountStatus);
+          const matchesStatus = statusFilter === "ALL" || accStatus === statusFilter;
+          if (!matchesStatus) return false;
+          if (!search) return true;
+          return (
+            (student.name || "").toLowerCase().includes(search) ||
+            (student.pin || "").toLowerCase().includes(search) ||
+            (student.customNote || "").toLowerCase().includes(search) ||
+            accStatus.toLowerCase().includes(search)
+          );
+        })
+        .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    }
+
+    document.querySelectorAll(".auto-lock-toggle").forEach((toggle) => {
+      toggle.addEventListener("change", (e) => {
+        setAutoLockEnabled(e.target.checked);
+      });
+    });
+
+    document.querySelectorAll(".admin-page-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchAdminPage(btn.dataset.adminPage));
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (autoLockEnabled && document.hidden && isAdminUnlocked()) {
+        lockAdminPage();
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (autoLockEnabled && isAdminUnlocked()) {
+        lockAdminPage();
+      }
+    });
+
+    window.print = function guardedPrint() {
+      if (!isAdminUnlocked()) return;
+      nativePrint();
+    };
+
+    document.querySelectorAll(".admin-gated-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (!isAdminUnlocked()) {
+          e.preventDefault();
+          applyLockState();
+        }
+      });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredUser = document.getElementById("usernameInput").value;
+      const enteredPass = document.getElementById("passcodeInput").value;
+      const errBox = document.getElementById("lockError");
+      const matched = findMatchingAdmin(enteredUser, enteredPass);
+
+      if (matched) {
+        currentAdminUser = matched;
+        errBox.className = "status-banner";
+        errBox.textContent = "";
+        applyLockState();
+        switchAdminPage("booksPage");
+        renderAll();
+      } else {
+        errBox.className = "status-banner error";
+        errBox.textContent = "Incorrect username or password. Try again.";
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", lockAdminPage);
+
+    const INITIAL_BOOKS = [];
+    const STORAGE_DEFAULT_BOOKS_KEY = "booksquick_default_books_v2";
+    const STORAGE_BOOKS_KEY = "booksquick_books_v2";
+    const STORAGE_LOGS_KEY = "booksquick_logs_v2";
+    const STORAGE_CATALOG_KEY = "booksquick_reader_catalog_v2";
+
+    function stripCopySuffix(title) {
+      return String(title || "")
+        .replace(/\s*\(Copy\s+\d+\)\s*$/i, "")
+        .trim();
+    }
+
+    function normalizeBookKey(title, author) {
+      return `${stripCopySuffix(title).toLowerCase()}||${String(author || "").trim().toLowerCase()}`;
+    }
+
+    function assignAutomaticCopyNumbers() {
+      const groups = new Map();
+      data.books.forEach((book, idx) => {
+        const key = normalizeBookKey(book.title, book.author);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ book, idx });
+      });
+
+      groups.forEach((entries) => {
+        if (entries.length <= 1) {
+          entries.forEach(({ book }) => {
+            book.title = stripCopySuffix(book.title);
+          });
+        } else {
+          entries.forEach(({ book }, copyIdx) => {
+            const baseTitle = stripCopySuffix(book.title);
+            book.title = `${baseTitle} (Copy ${copyIdx + 1})`;
+          });
+        }
+      });
+    }
+
+    function compareBooksAlphabetically(a, b) {
+      const titleCompare = (a.title || "").localeCompare(b.title || "", undefined, {
+        sensitivity: "base",
+        numeric: true
+      });
+      if (titleCompare !== 0) return titleCompare;
+      const authorCompare = (a.author || "").localeCompare(b.author || "", undefined, {
+        sensitivity: "base",
+        numeric: true
+      });
+      if (authorCompare !== 0) return authorCompare;
+      const seriesCompare = (a.series || "").localeCompare(b.series || "", undefined, {
+        sensitivity: "base",
+        numeric: true
+      });
+      if (seriesCompare !== 0) return seriesCompare;
+      return (a.genre || "").localeCompare(b.genre || "", undefined, {
+        sensitivity: "base",
+        numeric: true
+      });
+    }
+
+    function getDefaultBooksTemplate() {
+      const savedDefaults = localStorage.getItem(STORAGE_DEFAULT_BOOKS_KEY);
+      if (savedDefaults) {
+        try {
+          const parsed = JSON.parse(savedDefaults);
+          if (Array.isArray(parsed)) return parsed;
+        } catch (_) {}
+      }
+      return INITIAL_BOOKS;
+    }
+
+    function loadAllData() {
+      const savedBooks = localStorage.getItem(STORAGE_BOOKS_KEY);
+      const defaultTemplate = getDefaultBooksTemplate();
+      const books = (savedBooks
+        ? JSON.parse(savedBooks)
+        : defaultTemplate.map((b) => ({
+            ...b,
+            author: b.author || "",
+            series: b.series || "General",
+            genre: b.genre || "General",
+            status: "Available",
+            currentHolder: "",
+            sinceDate: ""
+          }))
+      ).map((b, i) => ({
+        ...b,
+        id: b.id ?? createUniqueId(`book_${i}`),
+        author: b.author || "",
+        series: b.series || "General",
+        genre: b.genre || "General"
+      })).sort(compareBooksAlphabetically);
+
+      const logs = JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY) || "[]").map((entry, idx) => ({
+        ...entry,
+        _logKey: entry.id ?? createUniqueId(`log_${idx}`)
+      }));
+
+      const catalog = JSON.parse(localStorage.getItem(STORAGE_CATALOG_KEY) || "[]").map((student) => ({
+        ...student,
+        pin: student.pin ? String(student.pin).trim() : "",
+        accountStatus: normalizeAccountStatus(student.accountStatus),
+        customNote: student.customNote || "Front Classroom"
+      }));
+
+      logs.forEach((entry) => {
+        if (entry.person) {
+          const exists = catalog.some(
+            (c) => c.name.toLowerCase() === entry.person.trim().toLowerCase()
+          );
+          if (!exists) {
+            catalog.push({
+              name: entry.person.trim(),
+              pin: "",
+              accountStatus: "Available",
+              addedDate: entry.date || new Date().toISOString().slice(0, 10),
+              customNote: "Front Classroom"
+            });
+          }
+        }
+      });
+
+      return { books, logs, catalog };
+    }
+
+    let data = loadAllData();
+
+    function saveAllData() {
+      if (!isAdminUnlocked()) return;
+      assignAutomaticCopyNumbers();
+      data.books = [...data.books].sort(compareBooksAlphabetically);
+      localStorage.setItem(STORAGE_BOOKS_KEY, JSON.stringify(data.books));
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(data.logs));
+      localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(data.catalog));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showBanner(elId, message, type = "success") {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = message;
+      el.className = `status-banner ${type}`;
+    }
+
+    function isDuplicatePin(pin, excludeIndex = -1) {
+      const cleanPin = String(pin || "").trim().toLowerCase();
+      if (!cleanPin) return false;
+      if (cleanPin === loadTeacherOverridePin().toLowerCase()) return true;
+      return data.catalog.some(
+        (student, idx) => idx !== excludeIndex && String(student.pin || "").trim().toLowerCase() === cleanPin
+      );
+    }
+
+    function populateSeriesAndGenreControls() {
+      const seriesSelect = document.getElementById("newBookSeriesSelect");
+      const seriesFilter = document.getElementById("adminSeriesFilter");
+      const genreFilter = document.getElementById("adminGenreFilter");
+      const genreDatalist = document.getElementById("bookGenreOptions");
+
+      const currentSeriesFilterVal = seriesFilter.value || "ALL";
+      const currentGenreFilterVal = genreFilter.value || "ALL";
+
+      const seriesSet = new Set([
+        ...data.books.map((b) => b.series).filter(Boolean)
+      ]);
+      const sortedSeries = [...seriesSet].sort((a, b) => a.localeCompare(b));
+
+      seriesSelect.innerHTML = sortedSeries
+        .map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`)
+        .join("");
+
+      seriesFilter.innerHTML = `<option value="ALL">All Series</option>` + sortedSeries
+        .map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`)
+        .join("");
+
+      if ([...seriesFilter.options].some((o) => o.value === currentSeriesFilterVal)) {
+        seriesFilter.value = currentSeriesFilterVal;
+      }
+
+      const genreSet = new Set([
+        ...DEFAULT_GENRES,
+        ...data.books.map((b) => b.genre).filter((g) => g && g !== "General")
+      ]);
+      const sortedGenres = [...genreSet].sort((a, b) => a.localeCompare(b));
+
+      if (genreDatalist) {
+        genreDatalist.innerHTML = sortedGenres
+          .map((g) => `<option value="${escapeHtml(g)}"></option>`)
+          .join("");
+      }
+
+      const filterGenreSet = new Set([
+        ...data.books.map((b) => b.genre).filter(Boolean)
+      ]);
+      const sortedFilterGenres = [...filterGenreSet].sort((a, b) => a.localeCompare(b));
+
+      genreFilter.innerHTML = `<option value="ALL">All Genres</option>` + sortedFilterGenres
+        .map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`)
+        .join("");
+
+      if ([...genreFilter.options].some((o) => o.value === currentGenreFilterVal)) {
+        genreFilter.value = currentGenreFilterVal;
+      }
+    }
+
+    function updateStats() {
+      document.getElementById("adminTotalBooks").textContent = String(data.books.length);
+      document.getElementById("adminTotalStudents").textContent = String(data.catalog.length);
+      document.getElementById("adminTotalLogs").textContent = String(data.logs.length);
+    }
+
+    function renderBooksTable() {
+      const search = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
+      const seriesFilter = document.getElementById("adminSeriesFilter").value;
+      const genreFilter = document.getElementById("adminGenreFilter").value;
+      const tbody = document.getElementById("adminBookTableBody");
+
+      const filtered = data.books
+        .map((book, index) => ({ book, index }))
+        .filter(({ book }) => {
+          const matchesSeries = seriesFilter === "ALL" || book.series === seriesFilter;
+          const matchesGenre = genreFilter === "ALL" || (book.genre || "General") === genreFilter;
+          const matchesSearch =
+            !search ||
+            (book.title || "").toLowerCase().includes(search) ||
+            (book.author || "").toLowerCase().includes(search) ||
+            (book.series || "").toLowerCase().includes(search) ||
+            (book.genre || "").toLowerCase().includes(search) ||
+            (book.currentHolder || "").toLowerCase().includes(search);
+          return matchesSeries && matchesGenre && matchesSearch;
+        });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color: var(--grey-dark);">No books match the current search or filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(({ book, index }) => {
+          const isEditing = editingBookId !== null && String(book.id) === String(editingBookId);
+          const isAvailable = book.status !== "Checked Out";
+          const statusBadge = isAvailable
+            ? `<span class="badge badge-available">Available</span>`
+            : `<span class="badge badge-out">Checked Out (${escapeHtml(book.currentHolder || "Student")})</span>`;
+
+          if (isEditing) {
+            return `
+              <tr>
+                <td>
+                  <input
+                    type="text"
+                    class="inline-edit-input"
+                    value="${escapeHtml(book.title)}"
+                    aria-label="Edit book title"
+                    data-edit-title-id="${escapeHtml(book.id)}"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    class="inline-edit-input"
+                    value="${escapeHtml(book.author || "")}"
+                    aria-label="Edit book author"
+                    data-edit-author-id="${escapeHtml(book.id)}"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    class="inline-edit-input"
+                    value="${escapeHtml(book.series || "General")}"
+                    aria-label="Edit book series"
+                    data-edit-series-id="${escapeHtml(book.id)}"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    class="inline-edit-input"
+                    list="bookGenreOptions"
+                    value="${escapeHtml(book.genre || "General")}"
+                    aria-label="Edit book genre"
+                    data-edit-genre-id="${escapeHtml(book.id)}"
+                  />
+                </td>
+                <td>${statusBadge}</td>
+                <td>
+                  <div class="action-cell-group">
+                    <button type="button" class="btn-primary" data-save-book-id="${escapeHtml(book.id)}">Save</button>
+                    <button type="button" class="btn-gold" data-cancel-edit-book="1">Cancel</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }
+
+          return `
+            <tr>
+              <td><strong>${escapeHtml(book.title)}</strong></td>
+              <td>${escapeHtml(book.author || "—")}</td>
+              <td>${escapeHtml(book.series || "General")}</td>
+              <td>${escapeHtml(book.genre || "General")}</td>
+              <td>${statusBadge}</td>
+              <td>
+                <div class="action-cell-group">
+                  <button type="button" class="btn-edit" data-edit-book-id="${escapeHtml(book.id)}">Edit</button>
+                  <button type="button" class="btn-remove" data-remove-book-idx="${index}">Remove</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function getHeldBooksByStudent(studentName) {
+      const target = (studentName || "").trim().toLowerCase();
+      if (!target) return [];
+      return data.books.filter(
+        (b) => b.status === "Checked Out" && (b.currentHolder || "").trim().toLowerCase() === target
+      );
+    }
+
+    function renderStudentsTableAndCards() {
+      syncTeacherOverridePinInput();
+      const search = (document.getElementById("studentCatalogSearch").value || "").trim().toLowerCase();
+      const restrictionFilter = document.getElementById("studentRestrictionFilter").value;
+      const tbody = document.getElementById("studentCatalogTableBody");
+      const pinGrid = document.getElementById("pinCardsGrid");
+      const viewerSelect = document.getElementById("studentViewerSelect");
+      const previousViewerVal = viewerSelect.value;
+
+      const sortedStudents = data.catalog
+        .map((student, index) => ({ student, index }))
+        .sort((a, b) => (a.student.name || "").localeCompare(b.student.name || ""));
+
+      const filtered = sortedStudents.filter(({ student }) => {
+        const accStatus = normalizeAccountStatus(student.accountStatus);
+        const matchesStatus = restrictionFilter === "ALL" || accStatus === restrictionFilter;
+        if (!matchesStatus) return false;
+        if (!search) return true;
+        return (
+          (student.name || "").toLowerCase().includes(search) ||
+          (student.pin || "").toLowerCase().includes(search) ||
+          (student.customNote || "").toLowerCase().includes(search) ||
+          accStatus.toLowerCase().includes(search)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color: var(--grey-dark);">No students found. Add a student above.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered
+          .map(({ student, index }) => {
+            const heldBooks = getHeldBooksByStudent(student.name);
+            const heldText = heldBooks.length > 0
+              ? heldBooks.map((b) => `${b.title}${b.author ? ` (${b.author})` : ""}`).join(", ")
+              : "None";
+
+            const currentClassroom = student.customNote === "Back Classroom" ? "Back Classroom" : "Front Classroom";
+            const accStatus = normalizeAccountStatus(student.accountStatus);
+            const statusBadgeClass = accStatus === "Restricted" ? "badge-out" : "badge-available";
+
+            return `
+              <tr>
+                <td>
+                  <strong>${escapeHtml(student.name)}</strong>
+                  <div style="margin-top: 4px;"><span class="badge ${statusBadgeClass}">${escapeHtml(accStatus)}</span></div>
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    class="pin-input-inline"
+                    inputmode="text"
+                    pattern="[A-Za-z0-9]{4,10}"
+                    maxlength="10"
+                    value="${escapeHtml(student.pin || "")}"
+                    aria-label="PIN for ${escapeHtml(student.name)}"
+                    data-pin-student-idx="${index}"
+                  />
+                </td>
+                <td>
+                  <select
+                    class="status-select-inline"
+                    aria-label="Account status for ${escapeHtml(student.name)}"
+                    data-restriction-student-idx="${index}"
+                  >
+                    <option value="Available" ${accStatus === "Available" ? "selected" : ""}>Available</option>
+                    <option value="Restricted" ${accStatus === "Restricted" ? "selected" : ""}>Restricted</option>
+                  </select>
+                </td>
+                <td>${escapeHtml(student.addedDate || "—")}</td>
+                <td>${escapeHtml(heldText)}</td>
+                <td>
+                  <select data-classroom-student-idx="${index}" aria-label="Classroom for ${escapeHtml(student.name)}">
+                    <option value="Front Classroom" ${currentClassroom === "Front Classroom" ? "selected" : ""}>Front Classroom</option>
+                    <option value="Back Classroom" ${currentClassroom === "Back Classroom" ? "selected" : ""}>Back Classroom</option>
+                  </select>
+                </td>
+                <td class="no-print">
+                  <div class="action-cell-group">
+                    <button type="button" class="btn-gold" data-save-student-idx="${index}">Save</button>
+                    <button type="button" class="btn-remove" data-remove-student-idx="${index}">Remove</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      if (sortedStudents.length === 0) {
+        pinGrid.innerHTML = `<p style="color: var(--grey-dark); margin: 0;">Add students to generate PIN handout cards.</p>`;
+      } else {
+        pinGrid.innerHTML = sortedStudents
+          .map(({ student }) => {
+            const classroomLabel = student.customNote === "Back Classroom" ? "Back Classroom" : "Front Classroom";
+            return `
+              <div class="pin-handout-card">
+                <div>
+                  <div class="pin-card-school">SSA Warriors &bull; BooksQuick</div>
+                  <div class="pin-card-student">${escapeHtml(student.name)}</div>
+                  <div class="pin-card-class">${escapeHtml(classroomLabel)}</div>
+                </div>
+                <div class="pin-card-number-box">
+                  <span class="pin-card-label">PIN</span>
+                  <span class="pin-card-value">${escapeHtml(student.pin || "----")}</span>
+                </div>
+                <div class="pin-card-hint">Keep with book or folder for check-in / check-out.</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      viewerSelect.innerHTML =
+        `<option value="">-- Select a student --</option>` +
+        sortedStudents
+          .map(({ student, index }) => `<option value="${index}">${escapeHtml(student.name)}</option>`)
+          .join("");
+
+      if (previousViewerVal !== "" && data.catalog[Number(previousViewerVal)]) {
+        viewerSelect.value = previousViewerVal;
+      }
+      renderStudentViewer();
+    }
+
+    function renderStudentViewer() {
+      const select = document.getElementById("studentViewerSelect");
+      const box = document.getElementById("studentViewerContent");
+      const idxStr = select.value;
+
+      if (idxStr === "" || !data.catalog[Number(idxStr)]) {
+        box.innerHTML = `<p style="margin: 0; color: var(--grey-dark);">Select a student from the dropdown to inspect their books and log history independently.</p>`;
+        return;
+      }
+
+      const student = data.catalog[Number(idxStr)];
+      const heldBooks = getHeldBooksByStudent(student.name);
+      const studentLogs = data.logs.filter(
+        (entry) => (entry.person || "").trim().toLowerCase() === (student.name || "").trim().toLowerCase()
+      );
+      const classroomLabel = student.customNote === "Back Classroom" ? "Back Classroom" : "Front Classroom";
+      const accStatus = normalizeAccountStatus(student.accountStatus);
+      const badgeClass = accStatus === "Restricted" ? "badge-out" : "badge-available";
+
+      box.innerHTML = `
+        <div class="student-viewer-top">
+          <div>
+            <h3 style="margin: 0; color: var(--crimson-dark);">${escapeHtml(student.name)} <span class="badge ${badgeClass}" style="margin-left: 6px; vertical-align: middle;">${escapeHtml(accStatus)}</span></h3>
+            <div style="font-size: 0.88rem; color: var(--grey-dark); margin-top: 4px;">
+              Classroom: <strong>${escapeHtml(classroomLabel)}</strong> &bull; PIN: <strong>${escapeHtml(student.pin || "Not set")}</strong> &bull; Added: <strong>${escapeHtml(student.addedDate || "—")}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="student-cards-grid">
+          <div class="student-mini-card">
+            <h4>Currently Checked Out (${heldBooks.length})</h4>
+            ${
+              heldBooks.length === 0
+                ? `<p style="margin: 0; color: var(--grey-dark); font-size: 0.9rem;">No books currently held.</p>`
+                : `<ul class="clean-list">${heldBooks
+                    .map((b) => `<li><strong>${escapeHtml(b.title)}</strong>${b.author ? ` by ${escapeHtml(b.author)}` : ""}${b.sinceDate ? ` (since ${escapeHtml(b.sinceDate)})` : ""}</li>`)
+                    .join("")}</ul>`
+            }
+          </div>
+          <div class="student-mini-card">
+            <h4>Check-In / Check-Out History (${studentLogs.length})</h4>
+            ${
+              studentLogs.length === 0
+                ? `<p style="margin: 0; color: var(--grey-dark); font-size: 0.9rem;">No log entries recorded yet.</p>`
+                : `<ul class="clean-list">${studentLogs
+                    .slice(0, 12)
+                    .map((entry) => `<li><strong>${escapeHtml(entry.action || "Activity")}</strong> — ${escapeHtml(entry.bookTitle || "Book")} (${escapeHtml(entry.date || "")} ${escapeHtml(entry.time || "")})</li>`)
+                    .join("")}</ul>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredLogs() {
+      const search = (document.getElementById("adminLogSearch").value || "").trim().toLowerCase();
+      const actionFilter = document.getElementById("adminLogActionFilter").value;
+
+      return data.logs.filter((entry) => {
+        const matchesAction = actionFilter === "ALL" || entry.action === actionFilter;
+        const matchesSearch =
+          !search ||
+          (entry.bookTitle || "").toLowerCase().includes(search) ||
+          (entry.person || "").toLowerCase().includes(search) ||
+          (entry.date || "").toLowerCase().includes(search) ||
+          (entry.time || "").toLowerCase().includes(search) ||
+          (entry.note || "").toLowerCase().includes(search);
+        return matchesAction && matchesSearch;
+      });
+    }
+
+    function renderLogsTable() {
+      const tbody = document.getElementById("adminLogTableBody");
+      const filtered = getFilteredLogs();
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color: var(--grey-dark);">No BookLog entries match your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((entry) => {
+          const isOut = entry.action === "Checked Out";
+          const actionBadge = isOut
+            ? `<span class="badge badge-out">Checked Out</span>`
+            : `<span class="badge badge-available">${escapeHtml(entry.action || "Returned")}</span>`;
+
+          return `
+            <tr>
+              <td>${escapeHtml(entry.date || "—")}</td>
+              <td>${escapeHtml(entry.time || "—")}</td>
+              <td>${actionBadge}</td>
+              <td><strong>${escapeHtml(entry.bookTitle || "—")}</strong></td>
+              <td>${escapeHtml(entry.person || "—")}</td>
+              <td>${escapeHtml(entry.note || "—")}</td>
+              <td class="no-print">
+                <button type="button" class="btn-remove" data-delete-log-key="${escapeHtml(entry._logKey)}">Delete</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      if (!isAdminUnlocked()) return;
+      populateSeriesAndGenreControls();
+      updateStats();
+      renderBooksTable();
+      renderStudentsTableAndCards();
+      renderLogsTable();
+    }
+
+    // Add Book Form (Duplicate Alert + Automatic Copy Numbers + Series + Genre)
+    document.getElementById("addBookForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isAdminUnlocked()) return;
+
+      const rawTitle = document.getElementById("newBookTitle").value.trim();
+      const author = document.getElementById("newBookAuthor").value.trim();
+      const customSeries = document.getElementById("newBookCustomSeries").value.trim();
+      const selectedSeries = document.getElementById("newBookSeriesSelect").value;
+      const series = customSeries || selectedSeries || "General";
+      const genre = document.getElementById("newBookGenre").value.trim() || "General";
+      const copies = Math.max(1, Math.min(50, Number(document.getElementById("newBookCopies").value) || 1));
+
+      if (!rawTitle || !author) {
+        showBanner("adminBanner", "Please enter both a book title and the author's name.", "error");
+        return;
+      }
+
+      const cleanTitle = stripCopySuffix(rawTitle);
+      const bookKey = normalizeBookKey(cleanTitle, author);
+      const existingCount = data.books.filter(
+        (b) => normalizeBookKey(b.title, b.author) === bookKey
+      ).length;
+      const totalAfterAdd = existingCount + copies;
+
+      if (existingCount > 0) {
+        alert(
+          `Duplicate Book Alert: "${cleanTitle}" by ${author} already has ${existingCount} ${existingCount === 1 ? "copy" : "copies"} in the catalog. Adding ${copies} more will make ${totalAfterAdd} copies and assign copy numbers automatically.`
+        );
+      }
+
+      for (let i = 0; i < copies; i++) {
+        data.books.push({
+          id: createUniqueId(`book_${i}`),
+          title: cleanTitle,
+          author,
+          series,
+          genre,
+          status: "Available",
+          currentHolder: "",
+          sinceDate: ""
+        });
+      }
+
+      saveAllData();
+      renderAll();
+
+      document.getElementById("newBookTitle").value = "";
+      document.getElementById("newBookAuthor").value = "";
+      document.getElementById("newBookGenre").value = "";
+      document.getElementById("newBookCustomSeries").value = "";
+      document.getElementById("newBookCopies").value = "1";
+
+      showBanner(
+        "adminBanner",
+        totalAfterAdd > 1
+          ? `Added ${copies} ${copies === 1 ? "copy" : "copies"} of "${cleanTitle}" by ${author} (${series} • ${genre}) — now ${totalAfterAdd} numbered copies total.`
+          : `Added 1 copy of "${cleanTitle}" by ${author} (${series} • ${genre}).`,
+        "success"
+      );
+    });
+
+    // Import Books from CSV & Download Template
+    document.getElementById("downloadBookTemplateBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      downloadCsv(
+        "Warriors_Books_Import_Template.csv",
+        ["Book Title", "Author", "Series", "Genre", "Copies"],
+        [
+          ["Hatchet", "Gary Paulsen", "Wilderness", "Adventure", "2"],
+          ["Charlotte's Web", "E.B. White", "Barnyard Classics", "Fiction", "1"]
+        ]
+      );
+      showBanner("adminBanner", "Downloaded CSV import template.", "success");
+    });
+
+    document.getElementById("importBooksCsvBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      const input = document.getElementById("importBooksCsvInput");
+      input.value = "";
+      input.click();
+    });
+
+    document.getElementById("importBooksCsvInput").addEventListener("change", (e) => {
+      if (!isAdminUnlocked()) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsedRows = parseCsvRows(reader.result);
+        if (parsedRows.length < 2) {
+          showBanner("adminBanner", "CSV file needs a header row and at least one book row.", "error");
+          return;
+        }
+
+        const headers = parsedRows[0].map(normalizeHeaderName);
+        const titleIdx = findColumnIndex(headers, ["booktitle", "title", "book"]);
+        const authorIdx = findColumnIndex(headers, ["author", "authorsname", "authorname", "writer"]);
+        const seriesIdx = findColumnIndex(headers, ["series", "category"]);
+        const genreIdx = findColumnIndex(headers, ["genre", "genres", "bookgenre"]);
+        const copiesIdx = findColumnIndex(headers, ["copies", "copycount", "qty", "quantity"]);
+        const statusIdx = findColumnIndex(headers, ["status"]);
+        const holderIdx = findColumnIndex(headers, ["currentholder", "holder", "checkedoutby"]);
+        const sinceIdx = findColumnIndex(headers, ["sincodate", "sincedate", "date"]);
+
+        if (titleIdx === -1 || authorIdx === -1) {
+          showBanner(
+            "adminBanner",
+            "CSV must include Book Title (or Title) and Author columns.",
+            "error"
+          );
+          return;
+        }
+
+        const dataRows = parsedRows.slice(1);
+        let addedCount = 0;
+        let skippedCount = 0;
+        const duplicateTitles = new Set();
+
+        dataRows.forEach((cols, rowIdx) => {
+          const rawTitle = String(cols[titleIdx] ?? "").trim();
+          const author = String(cols[authorIdx] ?? "").trim();
+
+          if (!rawTitle || !author) {
+            skippedCount++;
+            return;
+          }
+
+          const cleanTitle = stripCopySuffix(rawTitle);
+          const series = seriesIdx !== -1 ? String(cols[seriesIdx] ?? "").trim() || "General" : "General";
+          const genre = genreIdx !== -1 ? String(cols[genreIdx] ?? "").trim() || "General" : "General";
+          const rawCopies = copiesIdx !== -1 ? Number(String(cols[copiesIdx] ?? "").trim()) : 1;
+          const copies = Number.isFinite(rawCopies) && rawCopies > 0
+            ? Math.max(1, Math.min(50, Math.floor(rawCopies)))
+            : 1;
+
+          const rawStatus = statusIdx !== -1 ? String(cols[statusIdx] ?? "").trim() : "";
+          const status = /^checked\s*out$/i.test(rawStatus) ? "Checked Out" : "Available";
+          const currentHolder = holderIdx !== -1 ? String(cols[holderIdx] ?? "").trim() : "";
+          const sinceDate = sinceIdx !== -1 ? String(cols[sinceIdx] ?? "").trim() : "";
+
+          const bookKey = normalizeBookKey(cleanTitle, author);
+          const alreadyExists = data.books.some((b) => normalizeBookKey(b.title, b.author) === bookKey);
+          if (alreadyExists) {
+            duplicateTitles.add(`${cleanTitle} (${author})`);
+          }
+
+          for (let i = 0; i < copies; i++) {
+            data.books.push({
+              id: createUniqueId(`csv_${rowIdx}_${i}`),
+              title: cleanTitle,
+              author,
+              series,
+              genre,
+              status: i === 0 ? status : "Available",
+              currentHolder: i === 0 && status === "Checked Out" ? currentHolder : "",
+              sinceDate: i === 0 && status === "Checked Out" ? sinceDate : ""
+            });
+            addedCount++;
+          }
+        });
+
+        if (addedCount === 0) {
+          showBanner("adminBanner", "No valid book rows found to import.", "error");
+          return;
+        }
+
+        if (duplicateTitles.size > 0) {
+          alert(
+            `Duplicate Book Notice: ${duplicateTitles.size} imported title(s) already exist in the catalog and will be numbered automatically:\n- ${[...duplicateTitles].join("\n- ")}`
+          );
+        }
+
+        saveAllData();
+        renderAll();
+
+        const parts = [`Imported ${addedCount} book ${addedCount === 1 ? "copy" : "copies"} from CSV.`];
+        if (skippedCount > 0) parts.push(`Skipped ${skippedCount} incomplete row(s).`);
+        showBanner("adminBanner", parts.join(" "), "success");
+      };
+
+      reader.onerror = () => {
+        showBanner("adminBanner", "Could not read the selected CSV file.", "error");
+      };
+      reader.readAsText(file);
+    });
+
+    // Erase All Books Button
+    document.getElementById("eraseAllBooksBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      const totalBooks = data.books.length;
+      if (totalBooks === 0) {
+        showBanner("adminBanner", "There are already no books in the catalog to erase.", "error");
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `Are you sure you want to erase all ${totalBooks} ${totalBooks === 1 ? "book" : "books"} from the catalog? This cannot be undone unless you import a CSV or restore default books.`
+      );
+      if (!confirmed) return;
+
+      editingBookId = null;
+      data.books = [];
+      saveAllData();
+      renderAll();
+      showBanner(
+        "adminBanner",
+        `Erased all ${totalBooks} ${totalBooks === 1 ? "book" : "books"} from the catalog.`,
+        "success"
+      );
+    });
+
+    // Edit, Save Edit, Cancel Edit, or Remove Book
+    document.getElementById("adminBookTableBody").addEventListener("click", (e) => {
+      if (!isAdminUnlocked()) return;
+
+      const editBtn = e.target.closest("[data-edit-book-id]");
+      if (editBtn) {
+        editingBookId = editBtn.dataset.editBookId;
+        renderBooksTable();
+        return;
+      }
+
+      const cancelBtn = e.target.closest("[data-cancel-edit-book]");
+      if (cancelBtn) {
+        editingBookId = null;
+        renderBooksTable();
+        return;
+      }
+
+      const saveBookBtn = e.target.closest("[data-save-book-id]");
+      if (saveBookBtn) {
+        const bookId = saveBookBtn.dataset.saveBookId;
+        const book = data.books.find((b) => String(b.id) === String(bookId));
+        if (!book) return;
+
+        const titleInput = document.querySelector(`[data-edit-title-id="${CSS.escape(bookId)}"]`);
+        const authorInput = document.querySelector(`[data-edit-author-id="${CSS.escape(bookId)}"]`);
+        const seriesInput = document.querySelector(`[data-edit-series-id="${CSS.escape(bookId)}"]`);
+        const genreInput = document.querySelector(`[data-edit-genre-id="${CSS.escape(bookId)}"]`);
+
+        const nextTitle = (titleInput ? titleInput.value : "").trim();
+        const nextAuthor = (authorInput ? authorInput.value : "").trim();
+        const nextSeries = (seriesInput ? seriesInput.value : "").trim() || "General";
+        const nextGenre = (genreInput ? genreInput.value : "").trim() || "General";
+
+        if (!nextTitle || !nextAuthor) {
+          showBanner("adminBanner", "Book title and author's name cannot be blank.", "error");
+          return;
+        }
+
+        book.title = nextTitle;
+        book.author = nextAuthor;
+        book.series = nextSeries;
+        book.genre = nextGenre;
+        editingBookId = null;
+
+        saveAllData();
+        renderAll();
+        showBanner("adminBanner", `Updated "${nextTitle}" by ${nextAuthor} (${nextSeries} • ${nextGenre}).`, "success");
+        return;
+      }
+
+      const removeBtn = e.target.closest("[data-remove-book-idx]");
+      if (!removeBtn) return;
+      const idx = Number(removeBtn.dataset.removeBookIdx);
+      const book = data.books[idx];
+      if (!book) return;
+
+      if (editingBookId !== null && String(book.id) === String(editingBookId)) {
+        editingBookId = null;
+      }
+
+      data.books.splice(idx, 1);
+      saveAllData();
+      renderAll();
+      showBanner("adminBanner", `Removed "${book.title}" from the catalog.`, "success");
+    });
+
+    document.getElementById("adminSearch").addEventListener("input", renderBooksTable);
+    document.getElementById("adminSeriesFilter").addEventListener("change", renderBooksTable);
+    document.getElementById("adminGenreFilter").addEventListener("change", renderBooksTable);
+
+    // Save Teacher Override PIN
+    document.getElementById("saveOverridePinBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      const pinInput = document.getElementById("teacherOverridePinInput");
+      const nextPin = (pinInput ? pinInput.value : "").trim();
+
+      if (!ALPHANUMERIC_PIN_REGEX.test(nextPin)) {
+        showBanner("studentBanner", "Teacher Override PIN must be 4 to 8 letters or numbers.", "error");
+        return;
+      }
+
+      const usedByStudent = data.catalog.some(
+        (s) => String(s.pin || "").trim().toLowerCase() === nextPin.toLowerCase()
+      );
+      if (usedByStudent) {
+        showBanner("studentBanner", `PIN ${nextPin} is already used by a student. Choose a distinct Teacher Override PIN.`, "error");
+        return;
+      }
+
+      localStorage.setItem(STORAGE_TEACHER_OVERRIDE_PIN_KEY, nextPin);
+      showBanner("studentBanner", `Saved Teacher Override PIN (${nextPin}). It works for all students on the Student Portal.`, "success");
+    });
+
+    // Add Student Form (Unique PIN + Restriction Status + Classroom Dropdown)
+    document.getElementById("addStudentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isAdminUnlocked()) return;
+
+      const name = document.getElementById("newStudentName").value.trim();
+      const pin = document.getElementById("newStudentPin").value.trim();
+      const accountStatus = normalizeAccountStatus(document.getElementById("newStudentRestriction").value);
+      const customNote = document.getElementById("newStudentNote").value;
+      const addedDate = document.getElementById("newStudentDate").value || new Date().toISOString().slice(0, 10);
+
+      if (!name) {
+        showBanner("studentBanner", "Please enter a student name.", "error");
+        return;
+      }
+
+      if (!ALPHANUMERIC_PIN_REGEX.test(pin)) {
+        showBanner("studentBanner", "PIN Number must be 4 to 8 letters or numbers.", "error");
+        return;
+      }
+
+      const existingIdx = data.catalog.findIndex(
+        (s) => (s.name || "").trim().toLowerCase() === name.toLowerCase()
+      );
+
+      if (isDuplicatePin(pin, existingIdx)) {
+        showBanner("studentBanner", `PIN ${pin} is already in use or matches the Teacher Override PIN. Each student must have a unique PIN code.`, "error");
+        return;
+      }
+
+      if (existingIdx !== -1) {
+        data.catalog[existingIdx].pin = pin;
+        data.catalog[existingIdx].accountStatus = accountStatus;
+        data.catalog[existingIdx].customNote = customNote;
+        data.catalog[existingIdx].addedDate = addedDate;
+        saveAllData();
+        renderAll();
+        showBanner("studentBanner", `Updated ${name} — Status: ${accountStatus}, PIN ${pin} (${customNote}).`, "success");
+      } else {
+        data.catalog.push({
+          name,
+          pin,
+          accountStatus,
+          customNote,
+          addedDate
+        });
+        saveAllData();
+        renderAll();
+        showBanner("studentBanner", `Added ${name} — Status: ${accountStatus}, PIN ${pin} (${customNote}).`, "success");
+      }
+
+      document.getElementById("newStudentName").value = "";
+      document.getElementById("newStudentPin").value = "";
+      document.getElementById("newStudentRestriction").value = "Available";
+      document.getElementById("newStudentNote").value = "Front Classroom";
+    });
+
+    // Save or Remove Student Inline
+    document.getElementById("studentCatalogTableBody").addEventListener("click", (e) => {
+      if (!isAdminUnlocked()) return;
+
+      const saveBtn = e.target.closest("[data-save-student-idx]");
+      if (saveBtn) {
+        const idx = Number(saveBtn.dataset.saveStudentIdx);
+        const student = data.catalog[idx];
+        if (!student) return;
+
+        const pinInput = document.querySelector(`[data-pin-student-idx="${idx}"]`);
+        const restrictionSelect = document.querySelector(`[data-restriction-student-idx="${idx}"]`);
+        const classSelect = document.querySelector(`[data-classroom-student-idx="${idx}"]`);
+        const nextPin = (pinInput ? pinInput.value : "").trim();
+        const nextStatus = restrictionSelect ? normalizeAccountStatus(restrictionSelect.value) : "Available";
+        const nextClass = classSelect ? classSelect.value : "Front Classroom";
+
+        if (!ALPHANUMERIC_PIN_REGEX.test(nextPin)) {
+          showBanner("studentBanner", `PIN for ${student.name} must be 4 to 8 letters or numbers.`, "error");
+          return;
+        }
+
+        if (isDuplicatePin(nextPin, idx)) {
+          showBanner("studentBanner", `Cannot save duplicate PIN ${nextPin}. Another student or the Teacher Override PIN already uses that code.`, "error");
+          return;
+        }
+
+        student.pin = nextPin;
+        student.accountStatus = nextStatus;
+        student.customNote = nextClass;
+        saveAllData();
+        renderAll();
+        showBanner("studentBanner", `Saved changes for ${student.name} (Status: ${nextStatus}, PIN: ${nextPin}, ${nextClass}).`, "success");
+        return;
+      }
+
+      const removeBtn = e.target.closest("[data-remove-student-idx]");
+      if (!removeBtn) return;
+      const idx = Number(removeBtn.dataset.removeStudentIdx);
+      const removed = data.catalog[idx];
+      if (!removed) return;
+
+      data.catalog.splice(idx, 1);
+      saveAllData();
+      renderAll();
+      showBanner("studentBanner", `Removed ${removed.name} from the student roster.`, "success");
+    });
+
+    document.getElementById("studentCatalogSearch").addEventListener("input", renderStudentsTableAndCards);
+    document.getElementById("studentRestrictionFilter").addEventListener("change", renderStudentsTableAndCards);
+    document.getElementById("studentViewerSelect").addEventListener("change", renderStudentViewer);
+
+    // BookLog Actions
+    document.getElementById("adminLogSearch").addEventListener("input", renderLogsTable);
+    document.getElementById("adminLogActionFilter").addEventListener("change", renderLogsTable);
+
+    document.getElementById("adminLogTableBody").addEventListener("click", (e) => {
+      if (!isAdminUnlocked()) return;
+      const btn = e.target.closest("[data-delete-log-key]");
+      if (!btn) return;
+      const key = btn.dataset.deleteLogKey;
+      data.logs = data.logs.filter((entry) => entry._logKey !== key);
+      saveAllData();
+      renderAll();
+      showBanner("logBanner", "Deleted log entry.", "success");
+    });
+
+    document.getElementById("clearFilteredLogsBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      const shown = getFilteredLogs();
+      if (shown.length === 0) return;
+      const shownKeys = new Set(shown.map((e) => e._logKey));
+      data.logs = data.logs.filter((entry) => !shownKeys.has(entry._logKey));
+      saveAllData();
+      renderAll();
+      showBanner("logBanner", `Deleted ${shown.length} shown log entries.`, "success");
+    });
+
+    document.getElementById("clearAllLogsBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      data.logs = [];
+      saveAllData();
+      renderAll();
+      showBanner("logBanner", "Deleted all BookLog entries.", "success");
+    });
+
+    // Top & Section Actions
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      const activePage = document.querySelector(".admin-subpage.active")?.id || "booksPage";
+
+      if (activePage === "studentsPage") {
+        const students = getFilteredStudentsForExport();
+        const rows = students.map((s) => {
+          const held = getHeldBooksByStudent(s.name)
+            .map((b) => (b.author ? `${b.title} (${b.author})` : b.title))
+            .join("; ");
+          return [
+            s.name || "",
+            s.pin || "",
+            normalizeAccountStatus(s.accountStatus),
+            s.addedDate || "",
+            held || "None",
+            s.customNote === "Back Classroom" ? "Back Classroom" : "Front Classroom"
+          ];
+        });
+        downloadCsv(
+          `Warriors_Students_${dateStamp}.csv`,
+          ["Student Name", "PIN Number", "Account Status", "First Added", "Currently Holding", "Classroom"],
+          rows
+        );
+        showBanner("studentBanner", `Exported ${rows.length} student row(s) to CSV.`, "success");
+        return;
+      }
+
+      if (activePage === "booklogPage") {
+        const logs = getFilteredLogs();
+        const rows = logs.map((entry) => [
+          entry.date || "",
+          entry.time || "",
+          entry.action || "",
+          entry.bookTitle || "",
+          entry.person || "",
+          entry.note || ""
+        ]);
+        downloadCsv(
+          `Warriors_BookLog_${dateStamp}.csv`,
+          ["Date", "Time", "Action", "Book Title", "By Who", "Note"],
+          rows
+        );
+        showBanner("logBanner", `Exported ${rows.length} BookLog row(s) to CSV.`, "success");
+        return;
+      }
+
+      const books = getFilteredBooksForExport();
+      const rows = books.map((b) => [
+        b.title || "",
+        b.author || "",
+        b.series || "General",
+        b.genre || "General",
+        b.status === "Checked Out" ? "Checked Out" : "Available",
+        b.currentHolder || "",
+        b.sinceDate || ""
+      ]);
+      downloadCsv(
+        `Warriors_Books_${dateStamp}.csv`,
+        ["Book Title", "Author", "Series", "Genre", "Status", "Current Holder", "Since Date"],
+        rows
+      );
+      showBanner("adminBanner", `Exported ${rows.length} book row(s) to CSV.`, "success");
+    });
+
+    document.getElementById("updateDefaultCatalogBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      const template = data.books.map((b) => ({
+        title: b.title,
+        author: b.author || "",
+        series: b.series || "General",
+        genre: b.genre || "General"
+      }));
+      localStorage.setItem(STORAGE_DEFAULT_BOOKS_KEY, JSON.stringify(template));
+      showBanner("adminBanner", `Updated default catalog template with ${template.length} books.`, "success");
+    });
+
+    document.getElementById("restoreDefaultBooksBtn").addEventListener("click", () => {
+      if (!isAdminUnlocked()) return;
+      editingBookId = null;
+      const template = getDefaultBooksTemplate();
+      data.books = template
+        .map((b, i) => ({
+          id: createUniqueId(`restored_${i}`),
+          title: b.title,
+          author: b.author || "",
+          series: b.series || "General",
+          genre: b.genre || "General",
+          status: "Available",
+          currentHolder: "",
+          sinceDate: ""
+        }))
+        .sort(compareBooksAlphabetically);
+      saveAllData();
+      renderAll();
+      showBanner("adminBanner", "Restored books from default template.", "success");
+    });
+
+    document.getElementById("printCatalogBtn").addEventListener("click", () => triggerPrint(false));
+    document.querySelectorAll(".section-print-btn").forEach((btn) => {
+      btn.addEventListener("click", () => triggerPrint(false));
+    });
+    document.getElementById("printPinCardsBtn").addEventListener("click", () => triggerPrint(true));
+
+    // Set default date added value & initialize UI
+    document.getElementById("newStudentDate").value = new Date().toISOString().slice(0, 10);
+    syncTeacherOverridePinInput();
+    syncAutoLockUI();
+    applyLockState();
+  </script>
+</body>
+</html>

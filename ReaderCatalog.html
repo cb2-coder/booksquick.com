@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BooksQuick Warriors (SSA) -—-  Reader  Catalog</title>
+        <link rel="icon" type="image/png" sizes="100x100" href="Warriors.jpg.png" />
+
+  <style>
+    :root {
+      /* Dark Crimson */
+      --crimson: #881337;
+      --crimson-dark: #4C0519;
+      --crimson-soft: #FFE4E6;
+        --light-crimson: #ffe2e4;
+
+
+      /* Greys */
+      --grey-light: #F3F4F6;
+      --grey-mid: #9CA3AF;
+      --grey-dark: #374151;
+      --border-grey: #D1D5DB;
+
+      /* Black & White */
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--grey-light);
+      color: var(--black);
+      line-height: 1.5;
+    }
+
+    /* --- WARRIORS HELMET LOGO EMBLEM --- */
+    .warriors-logo-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--light-crimson);
+      border: 2px solid var(--light-crimson);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(10, 10, 10, 0.25);
+      flex-shrink: 0;
+    }
+
+    .warriors-logo-frame.lock-emblem {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 14px;
+    }
+
+    .warriors-logo-frame.header-emblem {
+      width: 100px;
+      height: 100px;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .warriors-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* --- SPLIT LOCK SCREEN --- */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(136, 19, 55, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(10, 10, 10, 0.14), transparent 45%),
+        var(--grey-light);
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-grey);
+      box-shadow: 0 20px 45px rgba(10, 10, 10, 0.12);
+    }
+
+    .lock-brand-side {
+      background: linear-gradient(155deg, var(--crimson-dark) 0%, var(--crimson) 60%, var(--black) 100%);
+      color: var(--white);
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lock-chip {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(255, 228, 230, 0.18);
+      color: var(--crimson-soft);
+      border: 1px solid var(--crimson-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lock-brand-side h1 {
+      margin: 8px 0 10px;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    .lock-brand-side h1 span {
+      color: var(--crimson-soft);
+    }
+
+    .lock-brand-side p {
+      margin: 0;
+      color: var(--grey-light);
+      font-size: 0.94rem;
+    }
+
+    .lock-highlights {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.85rem;
+      color: var(--crimson-soft);
+    }
+
+    .lock-form-side {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .lock-form-side h2 {
+      margin: 0 0 6px;
+      color: var(--black);
+      font-size: 1.35rem;
+    }
+
+    .lock-form-side .lock-sub {
+      margin: 0 0 18px;
+      color: var(--grey-dark);
+      font-size: 0.9rem;
+    }
+
+    .lock-form-side label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--crimson-dark);
+    }
+
+    .lock-form-side input[type="text"] {
+      margin-bottom: 12px;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+    }
+
+    .lock-form-side input[type="password"] {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      padding: 11px 14px;
+    }
+
+    .auto-lock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: var(--grey-light);
+      border: 1.5px solid var(--border-grey);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--crimson-dark);
+    }
+
+    .switch-toggle {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--grey-mid);
+      transition: 0.2s ease;
+      border-radius: 999px;
+    }
+
+    .switch-slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--white);
+      transition: 0.2s ease;
+      border-radius: 50%;
+    }
+
+    .switch-toggle input:checked + .switch-slider {
+      background-color: var(--crimson);
+    }
+
+    .switch-toggle input:checked + .switch-slider::before {
+      transform: translateX(22px);
+    }
+
+    @media (max-width: 700px) {
+      .lock-card {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+      }
+
+      .lock-brand-side {
+        padding: 24px;
+      }
+
+      .lock-form-side {
+        padding: 26px 24px;
+      }
+    }
+
+    .locked-out {
+      display: none !important;
+    }
+
+    header {
+      background: linear-gradient(155deg, var(--crimson-dark) 0%, var(--crimson) 58%, var(--black) 100%);
+      color: var(--white);
+      padding: 24px 20px;
+      border-bottom: 4px solid var(--black);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand h1 span.books {
+      color: var(--white);
+    }
+
+    .brand h1 span.quick {
+      color: var(--crimson-soft);
+    }
+
+    .brand p {
+      margin: 8px 0 0;
+      color: var(--grey-light);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .active-admin-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 228, 230, 0.16);
+      border: 1px solid var(--crimson-soft);
+      color: var(--crimson-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      background: rgba(10, 10, 10, 0.28);
+      border: 1px solid var(--white);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+
+    .stat-pill strong {
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+
+    .top-actions {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      border-bottom: 3px solid var(--crimson);
+    }
+
+    .back-link:hover {
+      background: var(--crimson-dark);
+    }
+
+    .back-link.secondary {
+      background: var(--white);
+      color: var(--crimson-dark);
+      border: 2px solid var(--crimson);
+      border-bottom-width: 2px;
+    }
+
+    .back-link.secondary:hover {
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+    }
+
+    .btn-gold {
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+      border: 1.5px solid var(--crimson);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      background: var(--crimson);
+      color: var(--white);
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-remove {
+      background: var(--grey-dark);
+      color: var(--white);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      background: var(--black);
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+      border: 1px solid var(--crimson);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 18px auto 48px;
+      padding: 0 20px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 2px solid var(--border-grey);
+      border-top: 4px solid var(--crimson);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(10, 10, 10, 0.06);
+    }
+
+    .panel-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-grey);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      color: var(--crimson-dark);
+      font-size: 1.35rem;
+    }
+
+    .panel-header p {
+      margin: 4px 0 0;
+      color: var(--grey-dark);
+      font-size: 0.92rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-grey);
+      border-radius: 8px;
+      background: var(--grey-light);
+      color: var(--black);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--crimson);
+      background: var(--white);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .reader-card {
+      background: var(--grey-light);
+      border: 1.5px solid var(--border-grey);
+      border-left: 5px solid var(--crimson);
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    .reader-name {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--crimson-dark);
+    }
+
+    .reader-meta {
+      font-size: 0.85rem;
+      color: var(--grey-dark);
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .badge-holding {
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+    }
+
+    .badge-clear {
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid var(--border-grey);
+    }
+
+    .book-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--black);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--grey-dark);
+      background: var(--grey-light);
+      border: 1.5px dashed var(--crimson);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body class="is-locked">
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-brand-side">
+        <div>
+          <span class="lock-chip">SSA Academy Console</span>
+          <div style="margin-top: 14px;">
+            <div class="warriors-logo-frame lock-emblem">
+              <img
+                src="Gemini_Generated_Image_5usqzt5usqzt5usq.jpeg"
+                alt="SSA Warriors Spartan Helmet"
+                class="warriors-logo-img"
+                onerror="this.closest('.warriors-logo-frame').style.display='none';"
+              />
+            </div>
+          </div>
+          <h1>Books<span>Quick</span> SSA Catalog</h1>
+          <p>View SSA reader profiles, classrooms, and checked-out books.</p>
+        </div>
+        <div class="lock-highlights">
+          Warriors Data (v2) &bull; Configurable Auto-Lock &bull; Individual Admin Accounts
+        </div>
+      </div>
+
+      <div class="lock-form-side">
+        <h2>SSA Catalog Sign-In</h2>
+        <p class="lock-sub">Enter your admin username or full name and password to unlock.</p>
+        <form id="loginForm">
+          <label for="usernameInput">Username or Name</label>
+          <input
+            type="text"
+            id="usernameInput"
+            placeholder="Enter Your Username"
+            autocomplete="username"
+            required
+          />
+
+          <label for="passcodeInput">Password</label>
+          <input
+            type="password"
+            id="passcodeInput"
+            placeholder="••••••••••••"
+            autocomplete="current-password"
+            required
+          />
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Unlock SteppenStone Catalog</button>
+        </form>
+        <div class="auto-lock-row">
+          <span>Auto-Lock on Tab Switch: <strong id="lockScreenAutoLockLabel">ON</strong></span>
+          <label class="switch-toggle" aria-label="Toggle Auto-Lock">
+            <input type="checkbox" class="auto-lock-toggle" checked />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div id="lockError" class="status-banner"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="catalog-only locked-out">
+    <div class="header-inner">
+      <div class="header-meta-row">
+        <div class="brand-lockup">
+          <div class="warriors-logo-frame header-emblem">
+            <img
+              src="Gemini_Generated_Image_5usqzt5usqzt5usq.jpeg"
+              alt="SSA Warriors Spartan Helmet"
+              class="warriors-logo-img"
+              onerror="this.closest('.warriors-logo-frame').style.display='none';"
+            />
+          </div>
+          <div class="brand">
+            <h1>
+              <span class="quick">WARRIORS</span>
+            </h1>
+            <p>READER CATALOG</p>
+            <div id="activeAdminBadge" class="active-admin-badge">Signed in: —</div>
+          </div>
+        </div>
+        <div class="stat-pill">Total Readers: <strong id="catalogCount">0</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="top-actions catalog-only locked-out">
+    <div class="nav-group">
+      <a class="back-link" href="BooksQuick_Admin.html">&larr; Back to Warriors Admin</a>
+      <a class="back-link secondary" href="BooksQuick student page.html">Warriors Student Portal</a>
+    </div>
+    <div class="nav-group">
+      <div class="auto-lock-row" style="margin-top: 0; padding: 6px 12px;">
+        <span>Auto-Lock: <strong id="catalogAutoLockLabel">ON</strong></span>
+        <label class="switch-toggle" aria-label="Toggle Auto-Lock">
+          <input type="checkbox" class="auto-lock-toggle" checked />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <button class="btn-gold" id="clearCatalogBtn" type="button">Clear Warriors Catalog &amp; History</button>
+      <button class="btn-remove" id="lockCatalogBtn" type="button">Lock Page</button>
+    </div>
+  </div>
+
+  <main class="catalog-only locked-out">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>BooksQuick Warriors Reader Catalog</h2>
+        <p>Includes students added on the Warriors Admin page and names added from Warriors BookSign</p>
+      </div>
+
+      <input type="search" id="catalogSearch" placeholder="Search student names, classrooms, or books..." />
+
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_ACCOUNTS = [
+      { name: "Sherry Blackburn", username: "sblackburn", password: "2009" },
+      { name: "Hannah Holder", username: "hholder", password: "2009" },
+      { name: "Andrea Ramsy", username: "aramsy", password: "2009" },
+      { name: "Abby Pierce", username: "apierce", password: "2009" },
+      { name: "Chanceton Morales", username: "cmorales", password: "2009" }
+    ];
+
+    const STORAGE_AUTO_LOCK_KEY = "booksquick_auto_lock_v2";
+    let currentAdminUser = null;
+
+    function findMatchingAdmin(identifier, password) {
+      const cleanId = String(identifier || "").trim().toLowerCase();
+      const rawPass = String(password || "");
+      if (!cleanId || !rawPass) return null;
+
+      return (
+        ADMIN_ACCOUNTS.find(
+          (acct) =>
+            (acct.username.toLowerCase() === cleanId || acct.name.toLowerCase() === cleanId) &&
+            acct.password === rawPass
+        ) || null
+      );
+    }
+
+    function loadAutoLockEnabled() {
+      const saved = localStorage.getItem(STORAGE_AUTO_LOCK_KEY);
+      if (saved === null) return true;
+      return saved === "true";
+    }
+
+    let autoLockEnabled = loadAutoLockEnabled();
+
+    function syncAutoLockUI() {
+      const labelText = autoLockEnabled ? "ON" : "OFF";
+      document.getElementById("lockScreenAutoLockLabel").textContent = labelText;
+      document.getElementById("catalogAutoLockLabel").textContent = labelText;
+      document.querySelectorAll(".auto-lock-toggle").forEach((toggle) => {
+        toggle.checked = autoLockEnabled;
+      });
+    }
+
+    function setAutoLockEnabled(enabled) {
+      autoLockEnabled = Boolean(enabled);
+      localStorage.setItem(STORAGE_AUTO_LOCK_KEY, String(autoLockEnabled));
+      syncAutoLockUI();
+    }
+
+    function isCatalogUnlocked() {
+      return currentAdminUser !== null;
+    }
+
+    function applyLockState() {
+      const unlocked = isCatalogUnlocked();
+      const lockScreen = document.getElementById("lockScreen");
+      const catalogEls = document.querySelectorAll(".catalog-only");
+      const badgeEl = document.getElementById("activeAdminBadge");
+
+      document.body.classList.toggle("is-locked", !unlocked);
+
+      if (unlocked) {
+        badgeEl.textContent = `Signed in as: ${currentAdminUser.name} (${currentAdminUser.username})`;
+        lockScreen.classList.add("locked-out");
+        catalogEls.forEach((el) => el.classList.remove("locked-out"));
+      } else {
+        badgeEl.textContent = "Signed in: —";
+        lockScreen.classList.remove("locked-out");
+        catalogEls.forEach((el) => el.classList.add("locked-out"));
+      }
+    }
+
+    function lockCatalogPage() {
+      currentAdminUser = null;
+      document.getElementById("usernameInput").value = "";
+      document.getElementById("passcodeInput").value = "";
+      applyLockState();
+    }
+
+    document.querySelectorAll(".auto-lock-toggle").forEach((toggle) => {
+      toggle.addEventListener("change", (e) => {
+        setAutoLockEnabled(e.target.checked);
+      });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (autoLockEnabled && document.hidden && isCatalogUnlocked()) {
+        lockCatalogPage();
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (autoLockEnabled && isCatalogUnlocked()) {
+        lockCatalogPage();
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredUser = document.getElementById("usernameInput").value;
+      const enteredPass = document.getElementById("passcodeInput").value;
+      const errBox = document.getElementById("lockError");
+      const matched = findMatchingAdmin(enteredUser, enteredPass);
+
+      if (matched) {
+        currentAdminUser = matched;
+        errBox.className = "status-banner";
+        errBox.textContent = "";
+        applyLockState();
+        renderCatalog();
+      } else {
+        errBox.className = "status-banner error";
+        errBox.textContent = "Incorrect username or password. Try again.";
+      }
+    });
+
+    document.getElementById("lockCatalogBtn").addEventListener("click", lockCatalogPage);
+
+    const STORAGE_BOOKS_KEY = "booksquick_books_v2";
+    const STORAGE_LOGS_KEY = "booksquick_logs_v2";
+    const STORAGE_CATALOG_KEY = "booksquick_reader_catalog_v2";
+
+    function loadData() {
+      const books = JSON.parse(localStorage.getItem(STORAGE_BOOKS_KEY) || "[]");
+      const logs = JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY) || "[]");
+      const rawCatalog = JSON.parse(localStorage.getItem(STORAGE_CATALOG_KEY) || "[]");
+
+      const mergedCatalog = [];
+      const indexByName = new Map();
+
+      function upsertReader(entry) {
+        const cleanName = String(entry.name || "").trim();
+        if (!cleanName) return;
+        const key = cleanName.toLowerCase();
+
+        if (indexByName.has(key)) {
+          const existing = mergedCatalog[indexByName.get(key)];
+          existing.addedDate = existing.addedDate || entry.addedDate || "";
+          existing.customNote = existing.customNote || entry.customNote || "";
+          return;
+        }
+
+        indexByName.set(key, mergedCatalog.length);
+        mergedCatalog.push({
+          name: cleanName,
+          addedDate: entry.addedDate || "",
+          customNote: entry.customNote || ""
+        });
+      }
+
+      rawCatalog.forEach(upsertReader);
+
+      logs.forEach((entry) => {
+        if (entry.person) {
+          upsertReader({
+            name: entry.person,
+            addedDate: entry.date || "",
+            customNote: ""
+          });
+        }
+      });
+
+      books.forEach((book) => {
+        if (book.status === "Checked Out" && book.currentHolder) {
+          upsertReader({
+            name: book.currentHolder,
+            addedDate: book.sinceDate || "",
+            customNote: ""
+          });
+        }
+      });
+
+      mergedCatalog.sort((a, b) => a.name.localeCompare(b.name));
+
+      return { books, logs, catalog: mergedCatalog };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCatalog() {
+      if (!isCatalogUnlocked()) return;
+      const data = loadData();
+      const query = document.getElementById("catalogSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("catalogGrid");
+      document.getElementById("catalogCount").textContent = data.catalog.length;
+
+      if (data.catalog.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3 style="margin-top: 0; color: var(--crimson-dark);">No Readers in Warriors Catalog Yet</h3>
+            <p>Add students in <strong>BooksQuick_Admin.html</strong> &rarr; <strong>Manage Students</strong> or use <strong>BooksQuick student page.html</strong> &rarr; <strong>BookSign</strong> to populate this catalog.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const enriched = data.catalog.map((personEntry) => {
+        const lowerName = (personEntry.name || "").toLowerCase();
+        const currentlyHolding = data.books
+          .filter((b) => b.status === "Checked Out" && (b.currentHolder || "").toLowerCase() === lowerName)
+          .map((b) => b.title);
+
+        const personLogs = data.logs.filter((l) => (l.person || "").toLowerCase() === lowerName);
+        return {
+          ...personEntry,
+          currentlyHolding,
+          personLogs
+        };
+      });
+
+      const filtered = enriched.filter((item) => {
+        if (!query) return true;
+        const matchesName = (item.name || "").toLowerCase().includes(query);
+        const matchesNote = (item.customNote || "").toLowerCase().includes(query);
+        const matchesHolding = item.currentlyHolding.some((t) => (t || "").toLowerCase().includes(query));
+        const matchesLog = item.personLogs.some((l) => (l.bookTitle || "").toLowerCase().includes(query));
+        return matchesName || matchesNote || matchesHolding || matchesLog;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="color: var(--grey-dark);">No readers match your search.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((person) => {
+          const hasBooks = person.currentlyHolding.length > 0;
+          const badgeHtml = hasBooks
+            ? `<span class="badge badge-holding">Currently Has ${person.currentlyHolding.length} Book(s)</span>`
+            : `<span class="badge badge-clear">No Books Currently Out</span>`;
+
+          const holdingListHtml = hasBooks
+            ? `<ul class="book-list">${person.currentlyHolding.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+            : `<div class="reader-meta" style="margin-bottom: 0;">Past log entries: ${person.personLogs.length}</div>`;
+
+          const noteHtml = person.customNote
+            ? `<div class="reader-meta" style="margin-top: 6px; margin-bottom: 0;">Classroom: ${escapeHtml(person.customNote)}</div>`
+            : "";
+
+          return `
+            <article class="reader-card">
+              <h3 class="reader-name">${escapeHtml(person.name)}</h3>
+              <div class="reader-meta">Added: ${escapeHtml(person.addedDate || "—")}</div>
+              ${badgeHtml}
+              ${holdingListHtml}
+              ${noteHtml}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("catalogSearch").addEventListener("input", renderCatalog);
+
+    document.getElementById("clearCatalogBtn").addEventListener("click", () => {
+      if (!isCatalogUnlocked()) return;
+      if (!confirm("Clear all Warriors books, logs, and reader catalog entries?")) return;
+      localStorage.removeItem(STORAGE_BOOKS_KEY);
+      localStorage.removeItem(STORAGE_LOGS_KEY);
+      localStorage.removeItem(STORAGE_CATALOG_KEY);
+      renderCatalog();
+    });
+
+    window.addEventListener("storage", renderCatalog);
+    syncAutoLockUI();
+    lockCatalogPage();
+    renderCatalog();
+  </script>
+</body>
+</html>
